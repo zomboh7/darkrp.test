@@ -178,9 +178,13 @@
 
     void UpdateCursor()
     {
+        var scene = Game.ActiveScene;
+        if ( scene?.Camera is not { IsValid: true } )
+            return;
+
         var cursorPos = Mouse.Position;
-        var screenRay = Scene.Camera.ScreenPixelToRay( cursorPos );
-        var tr = Scene.Trace.Ray(screenRay, 4096 )
+        var screenRay = scene.Camera.ScreenPixelToRay( cursorPos );
+        var tr = scene.Trace.Ray(screenRay, 4096 )
                             .IgnoreGameObjectHierarchy( Player.FindLocalPlayer()?.GameObject )
                             .Run();
 
