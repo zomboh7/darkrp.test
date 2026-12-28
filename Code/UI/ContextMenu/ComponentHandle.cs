@@ -1,4 +1,4 @@
-﻿
+
 using Sandbox.UI;
 namespace Sandbox;
 
@@ -33,8 +33,10 @@ public class ComponentHandle : Panel
 			worldpos = _component.WorldPosition;
 		}
 
+		var camera = Game.ActiveScene?.Camera;
+		if ( camera.IsValid() )
 		{
-			var screenPos = Scene.Camera.PointToScreenPixels( worldpos, out bool behind );
+			var screenPos = camera.PointToScreenPixels( worldpos, out bool behind );
 			Style.Left = screenPos.x * ScaleFromScreen;
 			Style.Top = screenPos.y * ScaleFromScreen;
 
